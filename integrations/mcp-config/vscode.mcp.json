@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "git-merge-historian": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "git-merge-historian[mcp]", "gmh-mcp"]
+    }
+  }
+}

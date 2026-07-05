@@ -1,0 +1,27 @@
+---
+description: History-aware git conflict resolution with git-merge-historian
+globs:
+alwaysApply: false
+---
+
+When resolving a git merge, rebase, cherry-pick, or revert conflict, use the
+`git-merge-historian` tools (MCP: `list_conflicts`, `gather_context`,
+`get_commit`, `apply_resolution`; or the `gmh` CLI). Do not resolve from the two
+conflicting versions alone.
+
+1. `list_conflicts` / `gmh conflicts` — read the ours/theirs orientation.
+   A **rebase swaps the sides**: "theirs" is your own commit being replayed.
+2. `gather_context` / `gmh context <file>` — for each hunk you get base/ours/
+   theirs, the commits behind each side's lines, per-side history, and the
+   other files those commits touched.
+3. `get_commit` / `gmh commit <sha> --diff` — when a hunk's intent is unclear,
+   or to open a sibling file the same commit changed.
+4. Compose a resolution preserving both sides' intent; take-ours/theirs only
+   when one side supersedes the other. Never leave conflict markers.
+5. Apply via `apply_resolution` (proposal writes a `.gmh-resolved` sidecar;
+   `direct=true` overwrites + stages, refusing on an unclean tree).
+6. Confirm no conflicts remain, then build/test. Don't commit or run
+   `--continue` unless asked.
+
+Set up the MCP server per the project README, or run `gmh guide` for the full
+methodology.
