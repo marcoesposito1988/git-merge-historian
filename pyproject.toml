@@ -32,9 +32,9 @@ gmh = "gmh.cli:main"
 gmh-mcp = "gmh.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/marcoesposito/git-merge-historian"
-Repository = "https://github.com/marcoesposito/git-merge-historian"
-Issues = "https://github.com/marcoesposito/git-merge-historian/issues"
+Homepage = "https://github.com/marcoesposito1988/git-merge-historian"
+Repository = "https://github.com/marcoesposito1988/git-merge-historian"
+Issues = "https://github.com/marcoesposito1988/git-merge-historian/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gmh"]

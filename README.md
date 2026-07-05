@@ -52,7 +52,7 @@ pipx install "git-merge-historian[mcp]"              # gmh + gmh-mcp on PATH
 ```
 
 > Until it's published to PyPI, install from source: `pipx install
-> "git-merge-historian[mcp] @ git+https://github.com/marcoesposito/git-merge-historian"`
+> "git-merge-historian[mcp] @ git+https://github.com/marcoesposito1988/git-merge-historian"`
 > or clone and `pip install -e ".[mcp]"`.
 
 ## CLI usage
